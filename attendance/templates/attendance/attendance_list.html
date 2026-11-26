@@ -1,0 +1,47 @@
+{% extends 'attendance/base.html' %}
+{% block title %}Attendance Records - Attendance System{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Attendance Records</h1></div>
+
+<div class="card">
+    <form method="get" class="filter-bar">
+        <div class="form-group"><label>Date</label><input type="date" name="date" value="{{ date_filter }}" class="form-control"></div>
+        <div class="form-group"><label>Subject</label>
+            <select name="subject" class="form-control">
+                <option value="">All</option>
+                {% for s in subjects %}<option value="{{ s.pk }}" {% if s.pk|stringformat:"i" == subject_filter %}selected{% endif %}>{{ s.name }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="form-group"><label>Class</label>
+            <select name="class_name" class="form-control">
+                <option value="">All</option>
+                {% for c in classes %}<option value="{{ c }}" {% if c == class_filter %}selected{% endif %}>{{ c }}</option>{% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-secondary">Filter</button>
+    </form>
+</div>
+
+<div class="card">
+<table class="table">
+    <thead><tr><th>Date</th><th>Roll No</th><th>Student</th><th>Class</th><th>Subject</th><th>Status</th><th>Remarks</th><th>Marked By</th></tr></thead>
+    <tbody>
+    {% for r in records %}
+        <tr>
+            <td>{{ r.date }}</td>
+            <td>{{ r.student.roll_number }}</td>
+            <td>{{ r.student.name }}</td>
+            <td>{{ r.student.class_name }}</td>
+            <td>{{ r.subject.name }}</td>
+            <td><span class="badge badge-{{ r.status|lower }}">{{ r.get_status_display }}</span></td>
+            <td>{{ r.remarks }}</td>
+            <td>{{ r.marked_by|default:"—" }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="8" class="muted">No records found.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<p class="muted">Showing up to 500 records.</p>
+</div>
+{% endblock %}

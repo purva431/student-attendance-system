@@ -1,0 +1,29 @@
+{% extends 'attendance/base.html' %}
+{% block title %}Subjects - Attendance System{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Subjects</h1>
+    {% if can_edit %}<a href="{% url 'subject_add' %}" class="btn btn-primary">+ Add Subject</a>{% endif %}
+</div>
+<div class="card">
+<table class="table">
+    <thead><tr><th>Code</th><th>Name</th><th>Teacher</th><th>Credits</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for s in subjects %}
+        <tr>
+            <td>{{ s.code }}</td><td>{{ s.name }}</td>
+            <td>{{ s.teacher|default:"—" }}</td><td>{{ s.credits }}</td>
+            <td class="actions">
+                {% if can_edit %}
+                <a href="{% url 'subject_edit' s.pk %}" class="btn btn-sm btn-secondary">Edit</a>
+                <a href="{% url 'subject_delete' s.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                {% endif %}
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="5" class="muted">No subjects yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

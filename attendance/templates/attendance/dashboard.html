@@ -1,0 +1,68 @@
+{% extends 'attendance/base.html' %}
+{% block title %}Dashboard - Attendance System{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_students }}</div>
+        <div class="stat-label">Total Students</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_subjects }}</div>
+        <div class="stat-label">Subjects</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ today_present }}/{{ today_total }}</div>
+        <div class="stat-label">Present Today</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ today_pct }}%</div>
+        <div class="stat-label">Today's Attendance</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ overall_pct }}%</div>
+        <div class="stat-label">Overall Attendance</div>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <h2>Attendance Trend (Last 7 Days)</h2>
+        <div class="trend-chart">
+            {% for t in trend %}
+            <div class="trend-bar-wrapper" title="{{ t.date }}: {% if t.pct is not None %}{{ t.pct }}%{% else %}No data{% endif %}">
+                <div class="trend-bar" style="height: {% if t.pct is not None %}{{ t.pct }}{% else %}0{% endif %}%"></div>
+                <span class="trend-label">{{ t.label }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Students by Class</h2>
+        <table class="table">
+            <thead><tr><th>Class</th><th>Students</th></tr></thead>
+            <tbody>
+            {% for c in class_stats %}
+                <tr><td>{{ c.class_name|default:"Unassigned" }}</td><td>{{ c.total }}</td></tr>
+            {% empty %}
+                <tr><td colspan="2" class="muted">No students yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="quick-actions">
+    {% if can_edit %}
+    <a href="{% url 'student_add' %}" class="btn btn-primary">+ Add Student</a>
+    <a href="{% url 'subject_add' %}" class="btn btn-secondary">+ Add Subject</a>
+    <a href="{% url 'mark_attendance' %}" class="btn btn-success">Mark Attendance</a>
+    {% endif %}
+    <a href="{% url 'timetable' %}" class="btn btn-info">View Timetable</a>
+    <a href="{% url 'notifications' %}" class="btn btn-danger">🔔 Lecture Alerts</a>
+    <a href="{% url 'report' %}" class="btn btn-secondary">View Reports</a>
+    {% if can_edit %}<a href="{% url 'export_csv' %}" class="btn btn-secondary">Export CSV</a>{% endif %}
+</div>
+{% endblock %}

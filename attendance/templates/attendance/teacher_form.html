@@ -1,0 +1,50 @@
+{% extends 'attendance/base.html' %}
+{% block title %}{{ title }} - Attendance System{% endblock %}
+{% block content %}
+<div class="page-header"><h1>{{ title }}</h1></div>
+<div class="card form-card">
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Username (login)</label>
+            {{ form.username }}
+            {% if form.username.errors %}<span class="error">{{ form.username.errors.0 }}</span>{% endif %}
+        </div>
+        <div class="form-group">
+            <label>Full Name</label>
+            {{ form.full_name }}
+            {% if form.full_name.errors %}<span class="error">{{ form.full_name.errors.0 }}</span>{% endif %}
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            {{ form.email }}
+            {% if form.email.errors %}<span class="error">{{ form.email.errors.0 }}</span>{% endif %}
+        </div>
+        <div class="form-group">
+            <label>Phone</label>
+            {{ form.phone }}
+        </div>
+        <div class="form-group">
+            <label>Assign Subjects (Ctrl+click for multiple)</label>
+            {{ form.subjects }}
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            {{ form.password }}
+            {% if form.password.help_text %}<small class="muted">{{ form.password.help_text }}</small>{% endif %}
+            {% if form.password.errors %}<span class="error">{{ form.password.errors.0 }}</span>{% endif %}
+        </div>
+        <div class="form-group">
+            <label>Confirm Password</label>
+            {{ form.password_confirm }}
+            {% if form.password_confirm.errors %}<span class="error">{{ form.password_confirm.errors.0 }}</span>{% endif %}
+        </div>
+        <div class="form-group">
+            {{ form.is_active }} <label for="{{ form.is_active.id_for_label }}" style="display:inline">Active account</label>
+        </div>
+        {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors }}</div>{% endif %}
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="{% url 'teacher_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

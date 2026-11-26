@@ -1,0 +1,58 @@
+{% extends 'attendance/base.html' %}
+{% block title %}Mark Attendance - Attendance System{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Mark Attendance</h1></div>
+
+<div class="card">
+    <form method="get" class="filter-bar">
+        <div class="form-group">
+            <label>Date</label>
+            {{ form.date }}
+        </div>
+        <div class="form-group">
+            <label>Subject</label>
+            {{ form.subject }}
+        </div>
+        <div class="form-group">
+            <label>Class filter</label>
+            {{ form.class_name }}
+        </div>
+        <button type="submit" class="btn btn-secondary">Load Students</button>
+    </form>
+</div>
+
+{% if rows %}
+<div class="card">
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="date" value="{{ selected_date|date:'Y-m-d' }}">
+        <input type="hidden" name="subject" value="{{ selected_subject.pk }}">
+        <input type="hidden" name="class_name" value="{{ form.class_name.value|default:'' }}">
+        <h2>{{ selected_date|date:"F d, Y" }} — {{ selected_subject.name }}</h2>
+        <table class="table attendance-table">
+            <thead><tr><th>Roll No</th><th>Name</th><th>Class</th><th>Status</th></tr></thead>
+            <tbody>
+            {% for row in rows %}
+                {% with s=row.student %}
+                <tr>
+                    <td>{{ s.roll_number }}</td>
+                    <td>{{ s.name }}</td>
+                    <td>{{ s.class_name }}</td>
+                    <td>
+                        <input type="hidden" name="student_id" value="{{ s.pk }}">
+                        <select name="status" class="form-control status-select">
+                            {% for val, label in status_choices %}
+                                <option value="{{ val }}" {% if row.status == val %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                </tr>
+                {% endwith %}
+            {% endfor %}
+            </tbody>
+        </table>
+        <button type="submit" class="btn btn-primary">Save Attendance</button>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

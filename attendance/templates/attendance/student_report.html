@@ -1,0 +1,48 @@
+{% extends 'attendance/base.html' %}
+{% block title %}{{ student.name }} - Report{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>{{ student.name }} <small class="muted">({{ student.roll_number }}, {{ student.class_name }})</small></h1>
+    <a href="{% url 'report' %}" class="btn btn-secondary">← Back to Reports</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card"><div class="stat-number">{{ pct }}%</div><div class="stat-label">Overall Attendance</div></div>
+    <div class="stat-card"><div class="stat-number">{{ present }}/{{ total }}</div><div class="stat-label">Classes Attended</div></div>
+</div>
+
+<div class="card">
+    <h2>Subject-wise Breakdown</h2>
+    <table class="table">
+        <thead><tr><th>Subject</th><th>Classes</th><th>Present</th><th>%</th></tr></thead>
+        <tbody>
+        {% for st in subject_stats %}
+            <tr>
+                <td>{{ st.name }}</td><td>{{ st.total }}</td><td>{{ st.present }}</td>
+                <td><span class="badge {% if st.pct >= 75 %}badge-p{% elif st.pct >= 50 %}badge-l{% else %}badge-a{% endif %}">{{ st.pct }}%</span></td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4" class="muted">No attendance records.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Recent Records</h2>
+    <table class="table">
+        <thead><tr><th>Date</th><th>Subject</th><th>Status</th><th>Remarks</th></tr></thead>
+        <tbody>
+        {% for r in records %}
+            <tr>
+                <td>{{ r.date }}</td><td>{{ r.subject.name }}</td>
+                <td><span class="badge badge-{{ r.status|lower }}">{{ r.get_status_display }}</span></td>
+                <td>{{ r.remarks }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4" class="muted">No records.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

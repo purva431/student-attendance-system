@@ -1,0 +1,54 @@
+{% extends 'attendance/base.html' %}
+{% block title %}Lecture Notifications - Attendance System{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>🔔 Lecture Notifications</h1>
+    <span class="muted">{{ now }} — auto-refreshes every 60s</span>
+</div>
+
+{% if starting_soon %}
+<div class="alert alert-error notify-banner">
+    <strong>⏰ Class starting soon!</strong>
+    {% for item in starting_soon %}
+        <div>
+            <strong>{{ item.entry.subject.name }}</strong> — {{ item.entry.class_name }}
+            at {{ item.entry.start_time|time:"H:i" }} ({{ item.entry.room|default:"" }})
+            — starts in {{ item.minutes }} min
+        </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <p class="muted">No lectures starting in the next 10 minutes. 🎉</p>
+</div>
+{% endif %}
+
+<div class="card">
+    <h2>Today's Upcoming Lectures</h2>
+    <table class="table">
+        <thead><tr><th>Time</th><th>Class</th><th>Subject</th><th>Teacher</th><th>Room</th><th>Starts In</th></tr></thead>
+        <tbody>
+        {% for item in upcoming %}
+            {% with e=item.entry %}
+            <tr>
+                <td>{{ e.start_time|time:"H:i" }} – {{ e.end_time|time:"H:i" }}</td>
+                <td>{{ e.class_name }}</td>
+                <td>{{ e.subject.name }}</td>
+                <td>{{ e.teacher|default:"—" }}</td>
+                <td>{{ e.room|default:"—" }}</td>
+                <td>{{ item.mins }} min</td>
+            </tr>
+            {% endwith %}
+        {% empty %}
+            <tr><td colspan="6" class="muted">No more lectures scheduled today.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <p class="muted" style="margin-top:10px;">
+        Tip: keep this page open — you'll see a red alert 10 minutes before each lecture.
+        <a href="{% url 'timetable' %}">View full timetable →</a>
+    </p>
+</div>
+
+<script>setTimeout(function(){ location.reload(); }, 60000);</script>
+{% endblock %}

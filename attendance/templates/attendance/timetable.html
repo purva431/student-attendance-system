@@ -1,0 +1,77 @@
+{% extends 'attendance/base.html' %}
+{% block title %}Timetable - Attendance System{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Class Timetable</h1>
+    <a href="{% url 'notifications' %}" class="btn btn-danger">🔔 Lecture Alerts</a>
+</div>
+
+<div class="card">
+    <form method="get" class="filter-bar">
+        <div class="form-group">
+            <label>Class</label>
+            <select name="class_name" class="form-control" onchange="this.form.submit()">
+                <option value="">All Classes</option>
+                {% for c in classes %}
+                    <option value="{{ c }}" {% if c == class_filter %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </form>
+</div>
+
+{% if can_add %}
+<div class="card">
+    <h2>{% if user.is_authenticated %}Add Timetable Entry{% endif %}</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="timetable-form-grid">
+            <div class="form-group"><label>Subject</label>{{ form.subject }}</div>
+            <div class="form-group"><label>Class</label>{{ form.class_name }}</div>
+            <div class="form-group"><label>Teacher</label>{{ form.teacher }}</div>
+            <div class="form-group"><label>Day</label>{{ form.day }}</div>
+            <div class="form-group"><label>From</label>{{ form.start_time }}</div>
+            <div class="form-group"><label>To</label>{{ form.end_time }}</div>
+            <div class="form-group"><label>Room</label>{{ form.room }}</div>
+        </div>
+        {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors }}</div>{% endif %}
+        {% for field in form %}{% if field.errors %}<div class="alert alert-error">{{ field.label }}: {{ field.errors.0 }}</div>{% endif %}{% endfor %}
+        <button type="submit" class="btn btn-primary">Add Entry</button>
+    </form>
+</div>
+{% endif %}
+
+{% for day in days_list %}
+<div class="card">
+    <h2>{{ day.name }}</h2>
+    <table class="table">
+        <thead><tr><th>Time</th><th>Class</th><th>Subject</th><th>Teacher</th><th>Room</th>{% if can_add %}<th></th>{% endif %}</tr></thead>
+        <tbody>
+        {% for e in day.entries %}
+            {% if not class_filter or e.class_name == class_filter %}
+            <tr>
+                <td>{{ e.start_time|time:"H:i" }} – {{ e.end_time|time:"H:i" }}</td>
+                <td>{{ e.class_name }}</td>
+                <td>{{ e.subject.name }}</td>
+                <td>{{ e.teacher|default:"—" }}</td>
+                <td>{{ e.room|default:"—" }}</td>
+                {% if can_add %}
+                <td>
+                    {% if user.is_superuser or e.teacher == user %}
+                    <form method="post" action="{% url 'timetable_delete' e.pk %}" onsubmit="return confirm('Delete this entry?')">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                    {% endif %}
+                </td>
+                {% endif %}
+            </tr>
+            {% endif %}
+        {% empty %}
+            <tr><td colspan="6" class="muted">No classes scheduled.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endfor %}
+{% endblock %}

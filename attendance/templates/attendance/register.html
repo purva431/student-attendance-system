@@ -1,0 +1,23 @@
+{% extends 'attendance/base.html' %}
+{% block title %}Sign Up - Attendance System{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h1>📚 Attendance System</h1>
+        <p class="muted">Create a new account</p>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <label>{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<span class="error">{{ field.errors.0 }}</span>{% endif %}
+            {% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}
+            {% endfor %}
+            <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+        </form>
+        <p class="muted" style="margin-top:14px; text-align:center;">
+            Already have an account? <a href="{% url 'login' %}">Login</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

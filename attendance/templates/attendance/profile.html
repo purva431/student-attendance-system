@@ -1,0 +1,82 @@
+{% extends 'attendance/base.html' %}
+{% block title %}My Profile - Attendance System{% endblock %}
+{% block content %}
+
+<div class="profile-hero">
+    <div class="profile-avatar">{{ user.username|first|upper }}</div>
+    <div class="profile-hero-info">
+        <h1>{{ user.get_full_name|default:user.username }}</h1>
+        <p class="muted">@{{ user.username }}</p>
+        <span class="role-badge role-{{ user_role|lower }}">{{ user_role }}</span>
+    </div>
+    <div class="profile-hero-meta">
+        <div><span class="muted">Member since</span><strong>{{ user.date_joined|date:"d M Y" }}</strong></div>
+        <div><span class="muted">Last login</span><strong>{{ user.last_login|date:"d M Y, H:i"|default:"—" }}</strong></div>
+    </div>
+</div>
+
+<div class="stats-grid">
+    {% if student %}
+    <div class="stat-card">
+        <div class="stat-number">{{ student.class_name }}</div>
+        <div class="stat-label">Class · Roll {{ student.roll_number }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ attendance_pct }}%</div>
+        <div class="stat-label">My Attendance</div>
+    </div>
+    {% endif %}
+    {% if teacher_profile %}
+    <div class="stat-card">
+        <div class="stat-number">{{ subjects_count }}</div>
+        <div class="stat-label">Subjects Taught</div>
+    </div>
+    {% endif %}
+    <div class="stat-card">
+        <div class="stat-number">{{ today_entries }}</div>
+        <div class="stat-label">Lectures Today</div>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <h2>Account Details</h2>
+        <table class="table profile-table">
+            <tbody>
+                <tr><td class="muted">Username</td><td>{{ user.username }}</td></tr>
+                <tr><td class="muted">Email</td><td>{{ user.email|default:"—" }}</td></tr>
+                <tr><td class="muted">Role</td><td>{{ user_role }}</td></tr>
+                {% if student %}
+                <tr><td class="muted">Full name</td><td>{{ student.name }}</td></tr>
+                <tr><td class="muted">Class</td><td>{{ student.class_name }}{% if student.section %} · Sec {{ student.section }}{% endif %}</td></tr>
+                <tr><td class="muted">Phone</td><td>{{ student.phone|default:"—" }}</td></tr>
+                {% endif %}
+                {% if teacher_profile %}
+                <tr><td class="muted">Full name</td><td>{{ teacher_profile.full_name }}</td></tr>
+                <tr><td class="muted">Phone</td><td>{{ teacher_profile.phone|default:"—" }}</td></tr>
+                <tr><td class="muted">Subjects</td><td>{% for s in teacher_profile.subjects.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Quick Links</h2>
+        <div class="quick-actions profile-actions">
+            <a href="{% url 'timetable' %}" class="btn btn-info">View Timetable</a>
+            <a href="{% url 'notifications' %}" class="btn btn-danger">🔔 Lecture Alerts</a>
+            <a href="{% url 'attendance_list' %}" class="btn btn-secondary">My Records</a>
+            {% if student %}
+            <a href="{% url 'student_report' student.pk %}" class="btn btn-primary">My Report</a>
+            {% endif %}
+            {% if teacher_profile %}
+            <a href="{% url 'mark_attendance' %}" class="btn btn-success">Mark Attendance</a>
+            {% endif %}
+        </div>
+        <p class="muted" style="margin-top:16px;">
+            Students have read-only access — only admins and teachers can add, edit, or delete records.
+        </p>
+    </div>
+</div>
+
+{% endblock %}

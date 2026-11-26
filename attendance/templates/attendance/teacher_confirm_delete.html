@@ -1,0 +1,14 @@
+{% extends 'attendance/base.html' %}
+{% block title %}Delete Teacher - Attendance System{% endblock %}
+{% block content %}
+<div class="card confirm-card">
+    <h1>Delete Teacher</h1>
+    <p>Are you sure you want to delete <strong>{{ teacher.full_name }}</strong>
+       (username: {{ teacher.user.username }})? Their login account will be permanently removed.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'teacher_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Attendance System{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261126-ripple">
+</head>
+<body>
+    {% if user.is_authenticated %}
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="{% url 'dashboard' %}"><span class="brand-mark">A</span><span>Attendance Suite</span></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+            <li><a href="{% url 'student_list' %}">Students</a></li>
+            <li><a href="{% url 'subject_list' %}">Subjects</a></li>
+            {% if can_edit %}<li><a href="{% url 'mark_attendance' %}">Mark Attendance</a></li>{% endif %}
+            <li><a href="{% url 'attendance_list' %}">Records</a></li>
+            <li><a href="{% url 'timetable' %}">Timetable</a></li>
+            <li><a href="{% url 'notifications' %}">🔔 Alerts</a></li>
+            <li><a href="{% url 'report' %}">Reports</a></li>
+            {% if user.is_superuser %}
+            <li><a href="{% url 'teacher_list' %}">Teachers</a></li>
+            {% endif %}
+            <li class="nav-right">
+                <a href="{% url 'profile' %}" class="user">{{ user.username }}</a>
+                <form method="post" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-logout">Logout</button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+    {% endif %}
+
+    <main class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <script>
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.btn');
+        if (!btn) return;
+        var rect = btn.getBoundingClientRect();
+        var size = Math.max(rect.width, rect.height) * 2;
+        var ripple = document.createElement('span');
+        ripple.className = 'btn-ripple';
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        btn.appendChild(ripple);
+        setTimeout(function () { ripple.remove(); }, 650);
+    });
+    </script>
+</body>
+</html>
