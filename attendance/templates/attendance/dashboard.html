@@ -54,15 +54,18 @@
     </div>
 </div>
 
+{% if is_admin %}
 <div class="quick-actions">
-    {% if can_edit %}
     <a href="{% url 'student_add' %}" class="btn btn-primary">+ Add Student</a>
     <a href="{% url 'subject_add' %}" class="btn btn-secondary">+ Add Subject</a>
-    <a href="{% url 'mark_attendance' %}" class="btn btn-success">Mark Attendance</a>
-    {% endif %}
-    <a href="{% url 'timetable' %}" class="btn btn-info">View Timetable</a>
     <a href="{% url 'notifications' %}" class="btn btn-danger">🔔 Lecture Alerts</a>
     <a href="{% url 'report' %}" class="btn btn-secondary">View Reports</a>
-    {% if can_edit %}<a href="{% url 'export_csv' %}" class="btn btn-secondary">Export CSV</a>{% endif %}
+    <a href="{% url 'export_csv' %}" class="btn btn-secondary">Export CSV</a>
 </div>
+{% elif not is_teacher %}
+<div class="quick-actions">
+    <a href="{% url 'timetable' %}" class="btn btn-info">View Timetable</a>
+    <a href="{% url 'notifications' %}" class="btn btn-danger">🔔 Lecture Alerts</a>
+</div>
+{% endif %}
 {% endblock %}

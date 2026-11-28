@@ -84,7 +84,26 @@ def register(request):
     return render(request, 'attendance/register.html', {'form': form})
 
 
-# ---------- Dashboard ----------
+# ---------- Home / Dashboard ----------
+
+def home(request):
+    """Landing page: welcome screen for guests, dashboard for logged-in users."""
+    if request.user.is_authenticated:
+        return redirect('dashboard')
+    today = timezone.localdate()
+    today_records = Attendance.objects.filter(date=today)
+    today_total = today_records.count()
+    today_present = today_records.filter(status__in=['P', 'L']).count()
+    all_records = Attendance.objects.all()
+    all_total = all_records.count()
+    all_present = all_records.filter(status__in=['P', 'L']).count()
+    return render(request, 'attendance/welcome.html', {
+        'total_students': Student.objects.count(),
+        'total_subjects': Subject.objects.count(),
+        'today_pct': round((today_present / today_total) * 100, 1) if today_total else 0,
+        'overall_pct': round((all_present / all_total) * 100, 1) if all_total else 0,
+    })
+
 
 @login_required
 def dashboard(request):
@@ -136,7 +155,7 @@ def dashboard(request):
 
 # ---------- Students CRUD ----------
 
-@login_required
+@staff_required
 def student_list(request):
     students = Student.objects.all()
     q = request.GET.get('q', '')
@@ -287,7 +306,7 @@ def mark_attendance(request):
     })
 
 
-@login_required
+@staff_required
 def attendance_list(request):
     records = Attendance.objects.select_related('student', 'subject', 'marked_by').all()
     date_filter = request.GET.get('date', '')
@@ -309,7 +328,7 @@ def attendance_list(request):
 
 # ---------- Reports ----------
 
-@login_required
+@staff_required
 def report(request):
     students = Student.objects.all().order_by('class_name', 'roll_number')
     class_filter = request.GET.get('class_name', '')

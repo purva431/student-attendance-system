@@ -8,5 +8,6 @@ def user_roles(request):
     return {
         'can_edit': is_admin or is_teacher,
         'is_admin': is_admin,
+        'is_teacher': is_teacher,
         'user_role': 'Admin' if is_admin else ('Teacher' if is_teacher else 'Student'),
     }

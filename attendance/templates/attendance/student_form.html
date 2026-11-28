@@ -1,7 +1,10 @@
 {% extends 'attendance/base.html' %}
 {% block title %}{{ title }} - Attendance System{% endblock %}
 {% block content %}
-<div class="page-header"><h1>{{ title }}</h1></div>
+<div class="page-header">
+    <a href="{% url 'student_list' %}" class="back-btn js-back">← Back</a>
+    <h1>{{ title }}</h1>
+</div>
 <div class="card form-card">
     <form method="post">
         {% csrf_token %}

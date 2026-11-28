@@ -2,6 +2,7 @@
 {% block title %}{{ student.name }} - Report{% endblock %}
 {% block content %}
 <div class="page-header">
+    <a href="{% url 'report' %}" class="back-btn js-back">← Back</a>
     <h1>{{ student.name }} <small class="muted">({{ student.roll_number }}, {{ student.class_name }})</small></h1>
     <a href="{% url 'report' %}" class="btn btn-secondary">← Back to Reports</a>
 </div>

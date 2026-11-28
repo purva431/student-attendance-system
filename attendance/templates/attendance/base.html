@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Student Attendance System{% endblock %}</title>
     {% load static %}
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261126-ripple">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261128-welcome">
 </head>
 <body>
     {% if user.is_authenticated %}
@@ -15,13 +15,13 @@
         </div>
         <ul class="nav-links">
             <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
-            <li><a href="{% url 'student_list' %}">Students</a></li>
+            {% if can_edit %}<li><a href="{% url 'student_list' %}">Students</a></li>{% endif %}
             <li><a href="{% url 'subject_list' %}">Subjects</a></li>
             {% if can_edit %}<li><a href="{% url 'mark_attendance' %}">Mark Attendance</a></li>{% endif %}
-            <li><a href="{% url 'attendance_list' %}">Records</a></li>
+            {% if can_edit %}<li><a href="{% url 'attendance_list' %}">Records</a></li>{% endif %}
             <li><a href="{% url 'timetable' %}">Timetable</a></li>
             <li><a href="{% url 'notifications' %}">🔔 Alerts</a></li>
-            <li><a href="{% url 'report' %}">Reports</a></li>
+            {% if can_edit %}<li><a href="{% url 'report' %}">Reports</a></li>{% endif %}
             {% if user.is_superuser %}
             <li><a href="{% url 'teacher_list' %}">Teachers</a></li>
             {% endif %}
@@ -46,6 +46,12 @@
     </main>
     <script>
     document.addEventListener('click', function (e) {
+        var back = e.target.closest('.js-back');
+        if (back && window.history.length > 1) {
+            e.preventDefault();
+            history.back();
+            return;
+        }
         var btn = e.target.closest('.btn');
         if (!btn) return;
         var rect = btn.getBoundingClientRect();

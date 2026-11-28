@@ -1,21 +1,40 @@
 from django import forms
 from django.forms import inlineformset_factory
 from django.contrib.auth.models import User
+from django.core.validators import RegexValidator
 from .models import Student, Subject, Teacher, Attendance, TimetableEntry
 
 
 class StudentForm(forms.ModelForm):
+    name = forms.CharField(
+        min_length=1, max_length=30,
+        validators=[RegexValidator(r'^[A-Za-z ]+$', 'Please enter only alphabets.')],
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Full name',
+                                      'pattern': '[A-Za-z ]{1,30}', 'maxlength': '30',
+                                      'title': 'Only alphabets and spaces allowed (max 30 characters)'}),
+    )
+    roll_number = forms.CharField(
+        min_length=1, max_length=7,
+        validators=[RegexValidator(r'^\d{1,7}$', 'Please enter only numbers.')],
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'e.g. 101',
+                                      'pattern': '[0-9]{1,7}', 'maxlength': '7',
+                                      'inputmode': 'numeric',
+                                      'title': 'Numbers only, up to 7 digits'}),
+    )
+    phone = forms.CharField(
+        required=False, max_length=15,
+        validators=[RegexValidator(r'^[0-9+\-()\s]*$', 'Please enter a valid phone number.')],
+        widget=forms.TextInput(attrs={'class': 'form-control'}),
+    )
+
     class Meta:
         model = Student
         fields = '__all__'
         widgets = {
-            'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Full name'}),
-            'roll_number': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'e.g. 101'}),
             'class_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'e.g. 10-A'}),
             'section': forms.TextInput(attrs={'class': 'form-control'}),
             'gender': forms.Select(attrs={'class': 'form-control'}),
             'email': forms.EmailInput(attrs={'class': 'form-control'}),
-            'phone': forms.TextInput(attrs={'class': 'form-control'}),
             'date_of_birth': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
             'address': forms.Textarea(attrs={'class': 'form-control', 'rows': 2}),
             'user': forms.Select(attrs={'class': 'form-control'}),

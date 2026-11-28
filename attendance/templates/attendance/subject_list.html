@@ -2,6 +2,7 @@
 {% block title %}Subjects - Attendance System{% endblock %}
 {% block content %}
 <div class="page-header">
+    <a href="{% url 'dashboard' %}" class="back-btn js-back">← Back</a>
     <h1>Subjects</h1>
     {% if can_edit %}<a href="{% url 'subject_add' %}" class="btn btn-primary">+ Add Subject</a>{% endif %}
 </div>

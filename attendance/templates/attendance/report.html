@@ -2,6 +2,7 @@
 {% block title %}Reports - Attendance System{% endblock %}
 {% block content %}
 <div class="page-header">
+    <a href="{% url 'dashboard' %}" class="back-btn js-back">← Back</a>
     <h1>Attendance Reports</h1>
     <a href="{% url 'export_csv' %}" class="btn btn-secondary">Export CSV</a>
 </div>

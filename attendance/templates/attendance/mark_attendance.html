@@ -1,7 +1,10 @@
 {% extends 'attendance/base.html' %}
 {% block title %}Mark Attendance - Attendance System{% endblock %}
 {% block content %}
-<div class="page-header"><h1>Mark Attendance</h1></div>
+<div class="page-header">
+    <a href="{% url 'dashboard' %}" class="back-btn js-back">← Back</a>
+    <h1>Mark Attendance</h1>
+</div>
 
 <div class="card">
     <form method="get" class="filter-bar">
