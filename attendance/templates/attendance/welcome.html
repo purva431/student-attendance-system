@@ -1,0 +1,62 @@
+{% extends 'attendance/base.html' %}
+{% block title %}Welcome - Attendance Suite{% endblock %}
+{% block content %}
+
+<section class="landing-hero">
+    <div class="landing-hero-inner">
+        <div class="landing-badge">🎓 Smart Campus Companion</div>
+        <h1>Attendance Suite</h1>
+        <p class="landing-tagline">Every class. Every student. <span>Perfectly accounted.</span></p>
+        <div class="welcome-actions">
+            <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Get Started — Login</a>
+            <a href="{% url 'register' %}" class="btn btn-secondary btn-lg">Create Free Account</a>
+        </div>
+    </div>
+</section>
+
+<section class="landing-section">
+    <h2 class="landing-heading">Everything you need to run attendance</h2>
+    <p class="landing-sub">One dashboard for teachers, admins and students.</p>
+    <div class="landing-grid">
+        <div class="landing-card">
+            <div class="landing-card-icon">✍️</div>
+            <h3>Bulk Marking</h3>
+            <p>Mark an entire class in seconds — pick a date and subject, set statuses, done.</p>
+        </div>
+        <div class="landing-card">
+            <div class="landing-card-icon">📊</div>
+            <h3>Reports &amp; Analytics</h3>
+            <p>Overall percentages, subject-wise breakdowns and per-student detail reports.</p>
+        </div>
+        <div class="landing-card">
+            <div class="landing-card-icon">🗓️</div>
+            <h3>Timetable &amp; Alerts</h3>
+            <p>Weekly class schedules with automatic lecture-start notifications.</p>
+        </div>
+        <div class="landing-card">
+            <div class="landing-card-icon">👥</div>
+            <h3>People Management</h3>
+            <p>Add students and teachers, assign subjects, and control access by role.</p>
+        </div>
+        <div class="landing-card">
+            <div class="landing-card-icon">�</div>
+            <h3>Live Dashboard</h3>
+            <p>Today's attendance, 7-day trends and class-wise stats at a glance.</p>
+        </div>
+        <div class="landing-card">
+            <div class="landing-card-icon">📥</div>
+            <h3>CSV Export</h3>
+            <p>Export all attendance records for Excel, reports or record-keeping.</p>
+        </div>
+    </div>
+</section>
+
+<section class="landing-cta">
+    <h2>Ready to take attendance the smart way?</h2>
+    <div class="welcome-actions">
+        <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Login to Dashboard</a>
+        <a href="{% url 'register' %}" class="btn btn-secondary btn-lg">Sign Up</a>
+    </div>
+</section>
+
+{% endblock %}
